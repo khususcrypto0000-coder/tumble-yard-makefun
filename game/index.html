@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumble Yard — Physics Sandbox</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #2b2118; font-family: "Trebuchet MS", Verdana, sans-serif; }
+  #app { width: 1280px; margin: 0 auto; }
+  header {
+    display: flex; align-items: center; gap: 14px;
+    background: #3a2c1c; color: #ffe9c4; padding: 10px 16px;
+  }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: 1px; }
+  header h1 span { color: #ffd94d; }
+  #scene-title { font-size: 15px; color: #e8b93c; }
+  #hud { margin-left: auto; text-align: right; font-size: 13px; line-height: 1.5; }
+  #hud-score { color: #ffe9c4; font-weight: bold; }
+  #toolbar {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    background: #57402a; padding: 10px 12px; border-top: 2px solid #2b2118;
+  }
+  #toolbar .label { color: #ffe9c4; font-weight: bold; font-size: 13px; margin-right: 2px; }
+  #toolbar button {
+    border: 2px solid #2b2118; border-radius: 8px; cursor: pointer;
+    background: #f4e3c2; color: #3a2c1c; font-size: 15px; font-weight: bold;
+    padding: 8px 12px; font-family: inherit;
+  }
+  #toolbar button:hover { background: #ffe9c4; }
+  #toolbar button.active { background: #ffd94d; border-color: #fff2b0; box-shadow: 0 0 0 2px #ffd94d; }
+  #toolbar button.danger { background: #d64545; color: #fff; }
+  #toolbar button.action { background: #5da244; color: #fff; }
+  #toolbar .sep { width: 2px; height: 30px; background: #2b2118; margin: 0 4px; }
+  #hud-msg { color: #ffe9c4; font-size: 13px; margin-left: auto; }
+  #stage { position: relative; width: 1280px; height: 800px; }
+  #yard { display: block; width: 1280px; height: 800px; cursor: crosshair; touch-action: none; }
+  footer {
+    background: #3a2c1c; color: #d8c49a; font-size: 13px; padding: 8px 16px;
+    display: flex; gap: 18px; flex-wrap: wrap;
+  }
+  footer b { color: #ffe9c4; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>🏗️ TUMBLE <span>YARD</span></h1>
+    <div id="scene-title">Tower Yard — build it high, then knock it down</div>
+    <div id="hud">
+      <div id="hud-parts">Parts: 0</div>
+      <div id="hud-score">Tower standing: 100%</div>
+    </div>
+  </header>
+
+  <div id="toolbar">
+    <span class="label">BUILD:</span>
+    <button data-tool="box" title="Spawn a wooden crate (key 1)">🧱 Box</button>
+    <button data-tool="beam" title="Spawn a steel beam (key 2)">▬ Beam</button>
+    <button data-tool="ball" title="Spawn a bouncy ball (key 3)">🔴 Ball</button>
+    <button data-tool="wheel" title="Spawn a heavy steel wheel">⚙️ Wheel</button>
+    <span class="sep"></span>
+    <button data-tool="grab" title="Drag parts around (key 4)">🖐️ Grab</button>
+    <button data-tool="bomb" title="Blast parts apart (key B)">💣 Bomb</button>
+    <button data-tool="erase" title="Remove a part">🧽 Erase</button>
+    <span class="sep"></span>
+    <button class="action" data-action="swing" title="Swing the wrecking ball (Space)">🏀 Wreck it!</button>
+    <button class="action" data-action="reset" title="Rebuild this scene (key R)">↻ Reset</button>
+    <button data-action="pause" title="Pause the simulation (key P)">⏸ Pause</button>
+    <button class="danger" data-action="clear" title="Remove all parts (key C)">🗑️ Clear</button>
+    <span id="hud-msg">Grab: drag any part around</span>
+  </div>
+
+  <div id="stage">
+    <canvas id="yard" width="1280" height="800"></canvas>
+  </div>
+
+  <footer>
+    <span><b>Mouse:</b> click to place · drag to move · hold to paint parts</span>
+    <span><b>Keys:</b> 1 Box · 2 Beam · 3 Ball · 4 Grab · Space Wreck · B Bomb · R Reset · P Pause · C Clear</span>
+    <span><b>Goal:</b> knock the tower to 0% standing — then rebuild it taller.</span>
+    <span><b>Scenes:</b> ?shot=tower · ?shot=play · ?shot=vehicle · ?shot=build</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
